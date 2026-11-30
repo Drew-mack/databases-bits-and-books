@@ -8,7 +8,7 @@ CREATE TABLE Publisher (
 
 -- Book catalog and current stock.
 CREATE TABLE Book (
-    ISBN VARCHAR(13) PRIMARY KEY,
+    ISBN VARCHAR(13) NOT NULL PRIMARY KEY,
     Title VARCHAR(200) NOT NULL,
     PublicationYear INTEGER,
     StockQuantity INTEGER NOT NULL DEFAULT 0 CHECK (StockQuantity >= 0),
@@ -108,7 +108,7 @@ CREATE TABLE Writes (
     FOREIGN KEY (WISBN) REFERENCES Book(ISBN)
         ON UPDATE CASCADE ON DELETE CASCADE,
     FOREIGN KEY (WAuthorID) REFERENCES Author(AuthorID)
-        ON UPDATE CASCADE ON DELETE CASCADE
+        ON UPDATE CASCADE ON DELETE RESTRICT
 );
 
 -- Many-to-many book-category links.
@@ -119,7 +119,7 @@ CREATE TABLE Is_In (
     FOREIGN KEY (IISBN) REFERENCES Book(ISBN)
         ON UPDATE CASCADE ON DELETE CASCADE,
     FOREIGN KEY (ICategoryID) REFERENCES Category(CategoryID)
-        ON UPDATE CASCADE ON DELETE CASCADE
+        ON UPDATE CASCADE ON DELETE RESTRICT
 );
 
 -- OrderPrice is derived, not stored. Example query:
