@@ -1,0 +1,19 @@
+Bits & Books final user manual
+AI tool: OpenAI Codex
+Generated output: user_manual.md
+
+Prompt
+
+Revise the Bits & Books SQLite user manual for the final project submission. Use the existing manual and the Checkpoint 04 feedback as context. Use Database/schema.sql as the authority for the declared types, nullability, keys, defaults, checks, and foreign-key actions of all eleven tables. Use the delivered Database/database.sqlite to check the values in the examples, and use Queries/queries.sql and Queries/query_results.md to confirm the reporting rules and expected results.
+
+Write a practical Markdown manual for a bookstore operator who knows basic SQL. Explain the purpose of each table and the meaning and constraints of each column. Explain how to open a disposable copy in the SQLite CLI and enable foreign keys on every connection before a transaction. Cover ISBN text storage, composite keys, optional employee assignment, order totals calculated from sale-time unit prices, and the treatment of cancelled orders.
+
+Include runnable SELECT examples for low stock, a customer's purchase history, and order totals. Give expected results for the supplied data. Make the write tutorial a coherent exercise that adds a new publisher, an author with a middle name, a category, a book with both links, a customer, an employee, an order with a line item, and a rating. Use identifiers checked against the shipped database and resolve generated keys in the current connection. Group related writes in transactions, show the effect on stock, and provide a SELECT to check the practice purchase.
+
+Show a successful deletion and a deliberately restricted deletion on the practice copy. Explain how CASCADE, RESTRICT, and SET NULL affect the tables in this database. Show how to take an existing book out of stock while preserving purchase and rating history. Keep example code free of placeholders and explain how to recover if a statement fails.
+
+Return the finished user_manual.md. Verify each SQL example on a fresh copy of the submitted database with foreign keys enabled, and record the observed result for the intentional restriction test.
+
+Verification after generation
+
+OpenAI Codex matched all 11 tables and 51 columns to the delivered schema and ran the shell setup and all 13 SQL blocks on practice copies. The read and write examples returned the documented results. Deleting Going Postal produced the expected foreign-key error and preserved the linked rows. An additional insufficient-stock test rolled back the practice purchase transaction. The delivered database matched its original file hash after testing.
