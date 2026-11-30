@@ -308,8 +308,8 @@ INSERT INTO "Orders" VALUES(2,'2026-10-15','PayPal','Shipped',1,1);
 INSERT INTO "Orders" VALUES(3,'2026-10-02','Debit Card','Delivered',2,1);
 INSERT INTO "Orders" VALUES(4,'2026-10-18','Gift Card','Processing',3,1);
 INSERT INTO "Orders" VALUES(5,'2026-10-20','Credit Card','Delivered',1,2);
-INSERT INTO "Orders" VALUES(6,'2026-10-21','Debit Card','Shipped',2,2);
-INSERT INTO "Orders" VALUES(7,'2026-10-22','Gift Card','Delivered',3,2);
+INSERT INTO "Orders" VALUES(6,'2026-11-03','Debit Card','Shipped',2,2);
+INSERT INTO "Orders" VALUES(7,'2026-11-04','Gift Card','Delivered',3,2);
 INSERT INTO "Orders" VALUES(8,'2026-10-23','Credit Card','Delivered',5,2);
 INSERT INTO "Orders" VALUES(9,'2026-10-25','Credit Card','Cancelled',1,NULL);
 

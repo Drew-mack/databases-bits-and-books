@@ -12,7 +12,7 @@ cp ../Database/database.sqlite "$practice_dir/database.sqlite"
 sqlite3 -bail -header -column "$practice_dir/database.sqlite"
 ```
 
-Enable foreign-key enforcement on every new connection before starting a transaction. The second statement should return `1`.
+SQLite normally starts new connections with foreign-key enforcement off. Enable it on every new connection before starting a transaction. The second statement should return `1`.
 
 ```sql
 PRAGMA foreign_keys = ON;

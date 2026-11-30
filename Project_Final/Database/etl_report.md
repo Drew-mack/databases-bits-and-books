@@ -20,7 +20,7 @@ The supplied Windows-1252 catalog is included as `source_catalog.csv`. It contai
 
 ## Demonstration data
 
-Customers, addresses, employees, orders, ratings, and stock values are fictional. Stock is a current snapshot. Each item stores the price at the time of sale, including two illustrative discounts. Each order has at most one line per ISBN, and the quantity gives the number of copies on that line.
+Customers, addresses, employees, orders, ratings, and stock values are fictional. Orders span October and November 2026. They include assignments to two employees and one unassigned order. Four customers have a street address and ZIP code. Dana Lee's street address and ZIP code are left blank. Stock is a current snapshot. Each item stores the price at the time of sale, including two illustrative discounts. Each order has at most one line per ISBN, and the quantity gives the number of copies on that line.
 
 The sales cases below count recorded orders other than `Cancelled`. The average includes Dana Lee at zero, and each co-author receives full credit for a shared title in author rankings.
 

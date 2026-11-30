@@ -41,8 +41,8 @@ DEMO_ORDERS = [
     (1, "2026-10-20", "Credit Card", "Delivered", 2, [
         ("0060502935", 1, None), ("0743467523", 3, None),
     ]),
-    (2, "2026-10-21", "Debit Card", "Shipped", 2, [("0743455967", 4, None)]),
-    (3, "2026-10-22", "Gift Card", "Delivered", 2, [
+    (2, "2026-11-03", "Debit Card", "Shipped", 2, [("0743455967", 4, None)]),
+    (3, "2026-11-04", "Gift Card", "Delivered", 2, [
         ("0743457358", 2, None), ("0471391123", 2, 44.95),
     ]),
     (5, "2026-10-23", "Credit Card", "Delivered", 2, [

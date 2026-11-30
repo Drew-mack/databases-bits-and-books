@@ -48,6 +48,34 @@ Read the base tables directly and calculated expected rows in Python using quant
 
 The `WITH` clauses name intermediate results for a single statement. In (f), (k), and (l), the grouped totals are compared with the maximum using a scalar subquery in `WHERE`, so every tied group survives. In (h) and (n), scalar subqueries count customers and sum their cents, and the same comparison identifies the high spenders in both reports. Queries (m) and (n) join live groups back to the sales tables, so they follow changes in the data.
 
+### Course-style version of (f)
+
+For practice, the same customer ranking can be written with `HAVING` and a nested subquery. The inner query sums the eligible quantities for each customer, the middle query finds the maximum, and `HAVING` keeps every customer whose total equals it. This version also returns Avery and Casey, tied at nine copies.
+
+```sql
+SELECT c.CustomerID, c.FirstName, c.LastName, SUM(i.Quantity) AS TotalBooks
+FROM Customer AS c
+JOIN Orders AS o ON o.OCustomerID = c.CustomerID
+JOIN Order_Item AS i ON i.OOrderID = o.OrderID
+WHERE o.OrderStatus <> 'Cancelled'
+GROUP BY c.CustomerID, c.FirstName, c.LastName
+HAVING SUM(i.Quantity) = (
+    SELECT MAX(CustomerTotals.TotalBooks)
+    FROM (
+        SELECT SUM(line.Quantity) AS TotalBooks
+        FROM Orders AS purchase
+        JOIN Order_Item AS line ON line.OOrderID = purchase.OrderID
+        WHERE purchase.OrderStatus <> 'Cancelled'
+        GROUP BY purchase.OCustomerID
+    ) AS CustomerTotals
+)
+ORDER BY c.CustomerID;
+```
+
+Use the same pattern for (k) with grouped author quantities and for (l) with grouped author cents. For (m), use that maximum-revenue test to select the authors, then trace purchases of their books back to customers. For (h) and (n), start with spending totals for all customers, including zeros. Compare each total with the average, then in (n) trace purchases by those customers back to authors.
+
+### Run the submitted queries
+
 From the Queries folder, run the complete file with the SQLite CLI.
 
 ```sh
