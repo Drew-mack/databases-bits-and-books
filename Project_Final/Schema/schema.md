@@ -1,6 +1,6 @@
 # Bits & Books relational schema
 
-The nine entities in the Chen ERD each map to a table. The two many-to-many relationships add the junction tables `Writes` and `Is_In`, for a total of eleven tables. The column types and constraints below match `schema.sql`.
+The nine entities in the Chen ERD each map to a table. The two many-to-many relationships add the junction tables `Writes` and `Is_In`, for a total of eleven tables. The column types and constraints below match [`Database/schema.sql`](../Database/schema.sql).
 
 ## Tables and keys
 
@@ -11,17 +11,17 @@ The nine entities in the Chen ERD each map to a table. The two many-to-many rela
 | Column | Declared type | Constraints |
 | --- | --- | --- |
 | `PublisherID` | `INTEGER` | PK, auto-generated |
-| `Name` | `VARCHAR(100)` | `NOT NULL` |
+| `Name` | `VARCHAR(100)` | `NOT NULL`, `UNIQUE` |
 
 ### Book
 
 | Column | Declared type | Constraints |
 | --- | --- | --- |
-| `ISBN` | `VARCHAR(13)` | PK, `NOT NULL` |
+| `ISBN` | `VARCHAR(13)` | PK, `NOT NULL`, check for 10 ISBN characters or 13 digits in text storage |
 | `Title` | `VARCHAR(200)` | `NOT NULL` |
-| `PublicationYear` | `INTEGER` | — |
-| `StockQuantity` | `INTEGER` | `NOT NULL`, default `0`, check `StockQuantity >= 0` |
-| `Price` | `DECIMAL(10,2)` | `NOT NULL`, check `Price >= 0` |
+| `PublicationYear` | `INTEGER` | Nullable, integer storage when present |
+| `StockQuantity` | `INTEGER` | `NOT NULL`, default `0`, nonnegative integer storage |
+| `Price` | `DECIMAL(10,2)` | `NOT NULL`, numeric storage, range `0` to `99999999.99`, up to two decimal places |
 | `BPublisherID` | `INTEGER` | FK to `Publisher.PublisherID`, `NOT NULL` |
 
 ### Author
@@ -39,7 +39,7 @@ The nine entities in the Chen ERD each map to a table. The two many-to-many rela
 | Column | Declared type | Constraints |
 | --- | --- | --- |
 | `CategoryID` | `INTEGER` | PK, auto-generated |
-| `CategoryName` | `VARCHAR(30)` | `NOT NULL` |
+| `CategoryName` | `VARCHAR(30)` | `NOT NULL`, `UNIQUE` |
 | `Description` | `TEXT` | — |
 
 ### Customer
@@ -66,14 +66,14 @@ The nine entities in the Chen ERD each map to a table. The two many-to-many rela
 | `Email` | `VARCHAR(80)` | `NOT NULL`, `UNIQUE` |
 | `Phone` | `VARCHAR(20)` | — |
 | `Position` | `VARCHAR(50)` | — |
-| `HourlyRate` | `DECIMAL(8,2)` | Nullable, check `HourlyRate IS NULL OR HourlyRate >= 0` |
+| `HourlyRate` | `DECIMAL(8,2)` | Nullable. When present, numeric storage, range `0` to `999999.99`, up to two decimal places |
 
 ### Orders
 
 | Column | Declared type | Constraints |
 | --- | --- | --- |
 | `OrderID` | `INTEGER` | PK, auto-generated |
-| `OrderDate` | `DATE` | `NOT NULL` |
+| `OrderDate` | `DATE` | `NOT NULL`, valid calendar date stored as `YYYY-MM-DD` text |
 | `PaymentMethod` | `VARCHAR(30)` | `NOT NULL`, check for Credit Card, Debit Card, Cash, Gift Card, or PayPal |
 | `OrderStatus` | `VARCHAR(30)` | `NOT NULL`, check for Pending, Processing, Shipped, Delivered, or Cancelled |
 | `OCustomerID` | `INTEGER` | FK to `Customer.CustomerID`, `NOT NULL` |
@@ -84,17 +84,19 @@ The nine entities in the Chen ERD each map to a table. The two many-to-many rela
 | Column | Declared type | Constraints |
 | --- | --- | --- |
 | `OrderItemID` | `INTEGER` | PK, auto-generated |
-| `Quantity` | `INTEGER` | `NOT NULL`, check `Quantity > 0` |
-| `UnitPrice` | `DECIMAL(10,2)` | `NOT NULL`, check `UnitPrice >= 0` |
+| `Quantity` | `INTEGER` | `NOT NULL`, positive integer storage |
+| `UnitPrice` | `DECIMAL(10,2)` | `NOT NULL`, numeric storage, range `0` to `99999999.99`, up to two decimal places |
 | `OOrderID` | `INTEGER` | FK to `Orders.OrderID`, `NOT NULL` |
 | `OISBN` | `VARCHAR(13)` | FK to `Book.ISBN`, `NOT NULL` |
+
+`UNIQUE (OOrderID, OISBN)` allows one line per ISBN on each order. The line quantity can be greater than one.
 
 ### BookRating
 
 | Column | Declared type | Constraints |
 | --- | --- | --- |
 | `RatingID` | `INTEGER` | PK, auto-generated |
-| `Rating` | `INTEGER` | `NOT NULL`, check `Rating BETWEEN 1 AND 5` |
+| `Rating` | `INTEGER` | `NOT NULL`, integer storage, range `1` to `5` |
 | `RISBN` | `VARCHAR(13)` | FK to `Book.ISBN`, `NOT NULL` |
 | `RCustomerID` | `INTEGER` | FK to `Customer.CustomerID`, `NOT NULL` |
 
@@ -140,6 +142,6 @@ A required FK gives each child row exactly one referenced parent. Employee assig
 
 - The composite Author Name becomes `FirstName`, `MiddleName`, and `LastName`. The catalog import stores the parts between first and last in `MiddleName` when present.
 - The composite Customer Address becomes `Street`, `City`, `State`, and `ZIPCode`. Each field can be absent.
-- ISBN is the catalog key and is stored as text to preserve leading zeros and a final `X`. The source supplies a publication year, which maps directly to `PublicationYear`.
+- ISBN is the catalog key and is stored as text to preserve leading zeros and a final `X`. The catalog uses 10-character ISBNs, with nine digits followed by a digit or `X`. The database also accepts 13-digit ISBNs. The source supplies a publication year, which maps directly to `PublicationYear`.
 - `OrderPrice` is derived by grouping `Order_Item` by `OOrderID` and computing `SUM(Quantity * UnitPrice)`. Each line stores the sale-time `UnitPrice` so changes to the catalog price leave prior order totals intact.
-- Each book should have at least one author and category, and each order should have at least one item. Foreign keys validate existing links. Checking these minimums requires checking for missing child rows when creating books or orders or removing their links.
+- Each book should have at least one author and category, and each order should have at least one item. Foreign keys validate existing links. The ETL verifies all three minimums before publishing the database. Other write workflows must check for missing child rows when creating books or orders or removing their links.
