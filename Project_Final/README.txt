@@ -29,7 +29,16 @@ Queries/
 
 UserManual/
   user_manual.md              Schema reference and tested SQLite walkthrough
-  ai_prompt.txt               Prompt used to generate the manual and verification
+  ai_prompts.txt              Prompt used to generate the manual and verification
+
+Checkpoints/
+  checkpoint01.md             Conceptual design and original review
+  checkpoint02.md             ERD and relational mapping milestone
+  checkpoint03.md             SQLite, CSV import, and queries (a)-(f)
+  checkpoint04.md             Full query and manual milestone with feedback
+
+The checkpoint files are historical records. Use the ERD, Schema, Database,
+Queries, and UserManual folders for the final versions.
 
 Start with Database/database.sqlite. From the folder containing this README,
 run the complete query file with the SQLite CLI:
